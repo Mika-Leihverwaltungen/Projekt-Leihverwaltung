@@ -9,7 +9,7 @@ Projekt Leihverwaltung     | Team Mika
 - Gegenstände und Personen anlegen, bearbeiten, suchen und filtern
 - Gegenstände und Personen deaktivieren statt löschen (die Historie bleibt erhalten, später soll eine Funktion, dazu hinzugefügt werden)
 - Verleih und Rückgabe erfassen
-- Übersicht über offene und überfällige Leihen ( Mit Hinweis, dass sie Überfälliug oder fällig sind)
+- Übersicht über offene und überfällige Leihen ( Mit Hinweis, dass sie Überfällig oder fällig sind)
   <!-- sollte passen oder? -->
 
 ## Technik
