@@ -58,10 +58,10 @@ Nur Testdaten verwenden. Keine echten Passwörter ins Repository!
 /db       Datenbankskript         // Datenbank daten bzw. nur die struktur 
 /tests    Automatische Tests      // wenn wir soweit sind die TEsts etc
 /docs     Dokumentation (Entwicklungs- und Qualitätsplan, Handbücher)
-<!-- TODO: OBEN NIOCH ERSETZTEN WENN SOWEIT  -->
-<!-- TODO: Soll nur ne Grobe Struktur sein -->
 
 ```
+<!-- TODO: OBEN NIOCH ERSETZTEN WENN SOWEIT  -->
+<!-- TODO: Soll nur ne Grobe Struktur sein -->
 
 ## Tests ausführen
 
