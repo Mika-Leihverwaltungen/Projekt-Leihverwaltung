@@ -50,7 +50,7 @@
                     <!-- Elemente untereinander angeordnent -->
                     <StackPanel>
 
-                        <!-- Test Nase -->
+                        
 
                         <!-- Begrüßung -->
                         <TextBlock Text="Bitte melde dich an."
@@ -124,7 +124,7 @@
                 <Grid x:Name="RegisterGrid"
                       Visibility="Collapsed">
 
-                    <!-- Jetzt die ganzen blöcke untereinander -->
+                    <!-- Jetzt die ganzen Blöcke untereinander -->
                     <StackPanel>
 
                         <!-- Überschrift für die Registrierung -->
