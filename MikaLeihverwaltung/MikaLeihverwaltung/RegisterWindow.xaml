@@ -1,0 +1,111 @@
+﻿<Window x:Class="Leihverwaltung_Mika.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Leih-Verwaltung - Registrierung"
+        Height="600"
+        Width="750"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F2F2F2">
+
+    <!-- Hauptbereich des Fensters -->
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="629*"/>
+            <ColumnDefinition Width="81*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Aufteilung in Kopfzeile und Eingabebereich -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Orangene Kopfzeile -->
+        <Border Grid.Row="0"
+                Background="#F28C28"
+                CornerRadius="10" Grid.ColumnSpan="2">
+
+            <TextBlock Text="Registrierung"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       Margin="20,0,0,0"/>
+        </Border>
+
+        <!-- Weißer Bereich für die Registrierung -->
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="15"
+                Padding="30" 
+                Width="420"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center" Margin="145,0,0,0">
+
+            <StackPanel>
+
+                <!-- Überschrift -->
+                <TextBlock Text="Neuen Account erstellen"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,25"/>
+
+                <!-- Benutzername -->
+                <TextBlock Text="Benutzername"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <TextBox x:Name="txtRegisterUsername"
+                         Height="38"
+                         FontSize="14"
+                         Padding="8"
+                         Margin="0,0,0,15"/>
+
+                <!-- Passwort -->
+                <TextBlock Text="Passwort"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <PasswordBox x:Name="txtRegisterPassword"
+                             Height="38"
+                             FontSize="14"
+                             Padding="8"
+                             Margin="0,0,0,15"/>
+
+                <!-- Passwort wiederholen -->
+                <TextBlock Text="Passwort wiederholen"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <PasswordBox x:Name="txtRepeatPassword"
+                             Height="38"
+                             FontSize="14"
+                             Padding="8"
+                             Margin="0,0,0,20"/>
+
+                <!-- Registrieren-Button mit Namen und Klick-Ereignis -->
+                <Button x:Name="btnRegister"
+                    Content="Registrieren"
+                    Height="42"
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Background="#F28C28"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="btnRegister_Click"/>
+
+                <!-- Hinweis zur Freischaltung -->
+                <TextBlock Text="Dein Account muss zuerst vom Administrator freigeschaltet werden."
+                           FontSize="12"
+                           Foreground="Gray"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,20,0,0"/>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
