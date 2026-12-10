@@ -33,7 +33,7 @@ Projekt Leihverwaltung     | Team Mika
 
 1. Repository klonen:
    ```bash 
-   git clone [Repository-URL] (https://github.com/Mika-Leihverwaltungen/Projekt-Leihverwaltung)
+   git clone https://github.com/Mika-Leihverwaltungen/Projekt-Leihverwaltung
    ```
    <!-- TODO: OBEN NOCH ALLES REINFÜGEN -->
 
