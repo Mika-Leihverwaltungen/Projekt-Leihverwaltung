@@ -8,7 +8,56 @@
         WindowStartupLocation="CenterScreen"
         Title="Hauptmenü" Height="700" Width="750"
         ResizeMode="NoResize">
-    <Grid>
-        
+    <!-- Hauptbereich des Fensters -->
+    <Grid Margin="20" Background="#F2F2F2">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+
+        <!-- Orangefarbener Balken oben -->
+        <Border Grid.Row="0"
+                Background="#F28C28"
+                CornerRadius="20">
+
+            <TextBlock Text="Leih-Verwaltung Mika"
+                       FontSize="28"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+        </Border>
+        <!-- Content-Fenster weiß mittig -->
+        <Border CornerRadius="20" Height="525" Width="675" Background="White" Grid.Row="1" Padding="10">
+            <Grid Background="White" ClipToBounds="True">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="131"/>
+                    <ColumnDefinition Width="131"/>
+                    <ColumnDefinition Width="131"/>
+                    <ColumnDefinition Width="131"/>
+                    <ColumnDefinition Width="131"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Menüband -->
+
+                <TextBlock x:Name="KontenTextBlock" Grid.Column="0" Grid.Row="0" Text="Konten" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                <TextBlock x:Name="DashboardTextBlock" Grid.Column="1" Grid.Row="0" Text="Dashboard" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                <TextBlock x:Name="VerleihTextBlock" Grid.Column="2" Grid.Row="0" Text="Verleih" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                <TextBlock x:Name="PersonenTextBlock" Grid.Column="3" Grid.Row="0" Text="Personen" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                <TextBlock x:Name="GegenstaendeTextBlock" Grid.Column="4" Grid.Row="0" Text="Gegenstände" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+
+                <ContentControl x:Name="MainContent" Grid.Row="1" Grid.ColumnSpan="5"/>
+
+            </Grid>
+        </Border>
+
+
     </Grid>
 </Window>
