@@ -67,11 +67,11 @@ namespace Leihverwaltung_Mika
                 conn.Open(); // Verbindung zur Datenbandk wird geöffnet.
                 // SQL-Befehl, um den neuen Benutzer in die Datenbank einzufügen.
                 MySqlCommand cmd = new MySqlCommand(
-                    "INSERT INTO benutzer(benutzername, passwort_hash) VALUES (@benutzername, @passwort_hash)", conn);
-                cmd.Parameters.AddWithValue("@benutzername", name);
-                cmd.Parameters.AddWithValue("@passwort_hash", passwort_hash);
-                cmd.ExecuteNonQuery();
-                MessageBox.Show("Der Benutzer wurde erfolgreich registriert!");
+                    "INSERT INTO benutzer(benutzername, passwort_hash) VALUES (@benutzername, @passwort_hash)", conn); // conn sagt über welche Datenbankverbinfung der Befehl läuft. Also über die Verbindung, die wir oben erstellt haben. Also die Verbindung zur Datenbank.
+                cmd.Parameters.AddWithValue("@benutzername", name); // hier werden die Parameter für den SQL-Befehl gesetzt. Also der Benutzername und das Passwort, die wir oben geholt haben. Also der Benutzername und das Passwort, die der Benutzer eingegeben hat.
+                cmd.Parameters.AddWithValue("@passwort_hash", passwort_hash); // hier werden die Parameter für den SQL-Befehl gesetzt. Also der Benutzername und das Passwort, die wir oben geholt haben. Also der Benutzername und das Passwort, die der Benutzer eingegeben hat.
+                cmd.ExecuteNonQuery(); // hier wird der Befehl, DER ANGRIF STEINERS WAR EIN BEFEHL , ausgeführt. Also der Befehl, der oben erstellt wurde, wird hier ausgeführt. Also der Befehl, der den neuen Benutzer in die Datenbank einfügt.
+                MessageBox.Show("Der Benutzer wurde erfolgreich registriert!"); 
             }
             catch (Exception ex)
             {
@@ -92,22 +92,29 @@ namespace Leihverwaltung_Mika
             {
                 conn.Open();
                 MySqlCommand cmd = new MySqlCommand(
-                    "SELECT passwort_hash FROM benutzer WHERE benutzername = @benutzername", conn);
+                    "SELECT passwort_hash, status FROM benutzer WHERE benutzername = @benutzername", conn);
                 cmd.Parameters.AddWithValue("@benutzername", name);
-                var result = cmd.ExecuteScalar();
-                if (result != null && BCrypt.Net.BCrypt.Verify(passwort, result.ToString()))
-                {
-                    MessageBox.Show("Login erfolgreich!");
 
-                    // Hier können Sie den Code hinzufügen, um das Hauptfenster zu öffnen.
-                    MainMenuWindow mainMenuWindow = new MainMenuWindow();
-                    mainMenuWindow.Show();
-                    this.Close(); // Schließt das Login-Fenster nach erfolgreichem Login.
-                }
-                else
+                using (var reader = cmd.ExecuteReader())
                 {
-                    MessageBox.Show("Ungültiger Benutzername oder Passwort!");
+                    // Benutzer nicht gefunden oder Passwort falsch
+                    if (!reader.Read() || !BCrypt.Net.BCrypt.Verify(passwort, reader.GetString("passwort_hash")))
+                    {
+                        MessageBox.Show("Ungültiger Benutzername oder Passwort!");
+                        return;
+                    }
+
+                    // Konto noch nicht freigeschaltet oder deaktiviert
+                    if (reader.GetString("status") != "aktiv")
+                    {
+                        MessageBox.Show("Dein Account ist nicht aktiv. Bitte wende dich an den Admin.");
+                        return;
+                    }
                 }
+
+                MainMenuWindow mainMenuWindow = new MainMenuWindow();
+                mainMenuWindow.Show();
+                this.Close();
             }
             catch (Exception ex)
             {
