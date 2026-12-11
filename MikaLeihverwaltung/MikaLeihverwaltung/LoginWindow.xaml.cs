@@ -1,5 +1,6 @@
 ﻿
 using System.Windows;
+using MikaLeihverwaltung;
 using MySql.Data.MySqlClient; // MySQL-Bibliothek wird eingebunden, um mit der Datenbank zu kommunizieren. Wie bei Python, nur dass man hier die Bibliothek importiert, um MySQL zu nutzen.
 
 namespace Leihverwaltung_Mika
@@ -74,7 +75,7 @@ namespace Leihverwaltung_Mika
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Fehler beim Registrieren des Benutzers: " + ex.Message);
+                MessageBox.Show("Fehler beim Registrieren des Benutzers: " + ex.Message); // die fehler Meldung wird in einer MessageBox angezeigt, falls etwas schief geht. also die fehlermeldung, die eigentlich in der Konsole angezeigt wird, wird hier in einer MessageBox angezeigt, damit der Benutzer es sieht.
             }
 
             finally
@@ -91,13 +92,17 @@ namespace Leihverwaltung_Mika
             {
                 conn.Open();
                 MySqlCommand cmd = new MySqlCommand(
-                    "SELECT passwort FROM benutzer WHERE name = @name", conn);
-                cmd.Parameters.AddWithValue("@name", name);
+                    "SELECT passwort_hash FROM benutzer WHERE benutzername = @benutzername", conn);
+                cmd.Parameters.AddWithValue("@benutzername", name);
                 var result = cmd.ExecuteScalar();
                 if (result != null && BCrypt.Net.BCrypt.Verify(passwort, result.ToString()))
                 {
                     MessageBox.Show("Login erfolgreich!");
+
                     // Hier können Sie den Code hinzufügen, um das Hauptfenster zu öffnen.
+                    MainMenuWindow mainMenuWindow = new MainMenuWindow();
+                    mainMenuWindow.Show();
+                    this.Close(); // Schließt das Login-Fenster nach erfolgreichem Login.
                 }
                 else
                 {

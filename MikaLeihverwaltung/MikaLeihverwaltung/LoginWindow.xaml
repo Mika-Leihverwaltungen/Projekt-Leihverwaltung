@@ -91,7 +91,9 @@
                                 Background="#2878C8"
                                 Foreground="White"
                                 BorderThickness="0"
-                                Cursor="Hand"/>
+                                Cursor="Hand"
+                                Click="btnLogin_Click"
+                                />
 
                         <!-- Abstand zwischen den beiden Buttons -->
                         <Border Height="10"
