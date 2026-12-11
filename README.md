@@ -45,7 +45,8 @@ Projekt Leihverwaltung     | Team Mika
 
 | Benutzername | Passwort |
 |---|---|
-| [testuser] | [testpasswort] |
+| [admin] | [admin] |
+| [testuser] | [password] |
 <!-- TODO: HIER MÜSSEN WIR OBEN DEN TEST ACCOUNT HINZUFÜGEN -->
 
 
