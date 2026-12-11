@@ -5,8 +5,41 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MikaLeihverwaltung.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
+             d:DesignHeight="475" d:DesignWidth="655">
+    <Grid Background="White">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="100"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <TextBlock Text="Suche:" FontSize="18" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="60"/>
+            <TextBox Width="200" Height="30" VerticalAlignment="Bottom" Background="White" BorderBrush="Black" BorderThickness="1"/>
+            <Button x:Name="GegenstandSuchBox" Content="Suchen" FontSize="16" Width="80" Height="30" VerticalAlignment="Bottom" Margin="10,0,0,0"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="2" Grid.Column="1"/>
+
+        <Grid Grid.Column="1" Grid.Row="4">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="GegenstandAnlegenButton" Content="Neu anlegen" FontSize="14"/>
+            <Button x:Name="GegenstandAenderungenButton" Grid.Column="1" Content="Änderungen speichern" FontSize="14"/>
+            <Button x:Name="GegenstandLoeschenButton" Grid.Column="2" Content="Deaktivieren" FontSize="14"/>
+
+        </Grid>
+
     </Grid>
 </UserControl>
