@@ -47,11 +47,11 @@
 
                 <!-- Menüband -->
 
-                <TextBlock x:Name="KontenTextBlock" Grid.Column="0" Grid.Row="0" Text="Konten" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
-                <TextBlock x:Name="DashboardTextBlock" Grid.Column="1" Grid.Row="0" Text="Dashboard" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
-                <TextBlock x:Name="VerleihTextBlock" Grid.Column="2" Grid.Row="0" Text="Verleih" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
-                <TextBlock x:Name="PersonenTextBlock" Grid.Column="3" Grid.Row="0" Text="Personen" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
-                <TextBlock x:Name="GegenstaendeTextBlock" Grid.Column="4" Grid.Row="0" Text="Gegenstände" FontSize="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                <Button x:Name="KontenButton" Grid.Column="0" Grid.Row="0" Content="Konten" FontSize="16" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                <Button x:Name="DashboardButton" Grid.Column="1" Grid.Row="0" Content="Dashboard" FontSize="16" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                <Button x:Name="VerleihButton" Grid.Column="2" Grid.Row="0" Content="Verleih" FontSize="16" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                <Button x:Name="PersonenButton" Grid.Column="3" Grid.Row="0" Content="Personen" FontSize="16" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                <Button x:Name="GegenstaendeButton" Grid.Column="4" Grid.Row="0" Content="Gegenstände" FontSize="16" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="GegenstaendeButton_Click"/>
 
                 <ContentControl x:Name="MainContent" Grid.Row="1" Grid.ColumnSpan="5"/>
 

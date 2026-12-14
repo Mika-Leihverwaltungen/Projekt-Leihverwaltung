@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MikaLeihverwaltung.Views;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -20,6 +21,11 @@ namespace MikaLeihverwaltung
         public MainMenuWindow()
         {
             InitializeComponent();
+        }
+
+        private void GegenstaendeButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Content = new GegenstaendeView();
         }
     }
 }
