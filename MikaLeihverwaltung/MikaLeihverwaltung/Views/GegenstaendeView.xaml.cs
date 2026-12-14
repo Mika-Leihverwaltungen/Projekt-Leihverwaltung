@@ -22,5 +22,11 @@ namespace MikaLeihverwaltung.Views
         {
             InitializeComponent();
         }
+
+        private void GegenstandAnlegenButton_Click(object sender, RoutedEventArgs e)
+        {
+            ContentControl MainContent = new ContentControl(); 
+            MainContent.Content = new GegenstaendeAnlegenView();
+        }
     }
 }
