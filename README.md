@@ -38,7 +38,7 @@ Projekt Leihverwaltung     | Team Mika
    <!-- TODO: OBEN NOCH ALLES REINFÜGEN -->
 
 2. Datenbank einrichten: Das SQL-Skript aus `[Noch NICHT VORHANDEN || Ordner, z. B. /db]` in MySQL ausführen.<!-- Müssen erstmal soweit kommen xD--> Oder im Treecom Netzwerk automatisch mit Start des Programms, keine Einrichtung notwendig.
-3. Verbindungsdaten in der Konfigurationsdatei `[NOCH NICHT FORHANDEN || Dateiname]` eintragen.<!-- Müssen erstmal soweit kommen xD--> Falls teil der Treecom, keine Konfig derzeit nötig
+3. Verbindungsdaten in der Konfigurationsdatei `[NOCH NICHT VORHANDEN || Dateiname]` eintragen.<!-- Müssen erstmal soweit kommen xD--> Falls teil der Treecom, keine Konfig derzeit nötig
 4. Projekt in Visual Studio öffnen und starten. Derzeit noch über Visual Studio später, später Installationspaket ausführen und .exe Starten
 
 ## Testzugang

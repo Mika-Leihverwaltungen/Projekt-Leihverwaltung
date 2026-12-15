@@ -88,7 +88,12 @@ namespace MikaLeihverwaltung.Views
                 MessageBox.Show("Bitte wählen Sie ein Konto aus der Liste aus.");
             }
         }
-
+        private void KontenSuchButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Suchlogik hier
+            // string suchtext = KontenSucheBox.Text.Trim(); // Trim entfernt leerzeichen am Anfang und Ende des Suchtextes //.Text
+            MessageBox.Show ("Suchfunktion ist in HODEN"); // Massagebox ist ein Textblock, der unten im Fenster angezeigt wird. Also eine Art Statusleiste, die dem Benutzer sagt, was gerade passiert. Also eine Art Feedback an den Benutzer.
+        }
         private void btnDeaktiv_Click(object sender, RoutedEventArgs e)
         {
             if (KontenDataGrid.SelectedItem is DataRowView selectedRow)

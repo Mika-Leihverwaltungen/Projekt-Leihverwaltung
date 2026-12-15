@@ -7,25 +7,37 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="100"/>
+        </Grid.ColumnDefinitions>
         <!--Tabbellen ansicht inkl Admin Funktionen-->
         <Grid.RowDefinitions>
-            <!-- Neue Zeile für die Überschrift -->
-            <RowDefinition Height="Auto"/>
-            <!-- Zeile 0: Tabelle, * = nimmt den ganzen freien Platz -->
+            <!-- Zeile 0: Überschrift -->
+            <RowDefinition Height="50"/>
+            <!-- Zeile 1: Abstand -->
+            <RowDefinition Height="10"/>
+            <!-- Zeile 2: Tabelle, * = nimmt den ganzen freien Platz -->
             <RowDefinition Height="*"/>
-            <!-- Zeile 1: Buttons, Auto = nur so hoch wie nötig -->
-            <RowDefinition Height="Auto"/>
-
+            <!-- Zeile 3: Abstand -->
+            <RowDefinition Height="10"/>
+            <!-- Zeile 4: Buttons, 50 hoch wie bei PersonenView -->
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
-        <!-- Überschrift mit Abstand nach oben und unten -->
-        <TextBlock Grid.Row="0" 
-                   Text="Kontenverwalten" 
-                   FontSize="20" 
-                   FontWeight="Bold" 
-                   Margin="0,10,0,10"/>
+        <!-- Überschrift in Spalte 1 (Mitte), unten ausgerichtet -->
+        <!-- Suchbereich mit Freitexteingabe und Suchknopf -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <TextBlock Text="Suche:" FontSize="18" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="60"/>
+            <TextBox x:Name="KontenSucheBox" Width="200" FontSize="16" Height="30" VerticalAlignment="Bottom" Background="White" BorderBrush="Black" BorderThickness="1"/>
+            <Button x:Name="KontenSuchButton" Content="Suchen" Click="KontenSuchButton_Click" FontSize="16" Width="80" Height="30" VerticalAlignment="Bottom" Margin="10,0,0,0" Background="#F28C28" Foreground="White" BorderBrush="#F28C28"/>
+        
+        </StackPanel>
         <DataGrid x:Name="KontenDataGrid" 
-                  Grid.Row="1" 
+                  Grid.Row="2" 
+                  Grid.Column="1"
                   IsReadOnly="True"
+                  CanUserAddRows="False"
                   SelectionMode="Single" 
                   AutoGenerateColumns="False">
             <!-- x: Name, die tabelle später in c# ansprechen, is readonly bedeutet man kann nichts reintippen und selectionmode single bedeutet, man kann nur einen anklicken -->
@@ -36,36 +48,51 @@
                 <DataGridTextColumn Header="Status" Binding="{Binding status}" Width="Auto"/>
             </DataGrid.Columns>
         </DataGrid>
-        <!-- Leiste unten in Zeile 1, Buttons stehen nebeneinander -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+        <!-- Leiste unten in Zeile 4, Buttons stehen nebeneinander (3 gleich breite Spalten mit je 10 Abstand) -->
+        <Grid Grid.Row="4" Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
             <!-- Konto freischalten -->
             <Button x:Name="AktivierenButton" 
                     Content="Aktivieren" 
-                    Width="110" 
-                    Margin="0,0,10,0" 
+                    FontSize="16"
+                    Height="30"
                     Background="#F28C28" 
                     Foreground="White"
+                    BorderBrush="#F28C28"
                     Click="btnAktiv_Click"
                     />
 
             <!-- Konto sperren -->
             <Button x:Name="DeaktivierenButton" 
+                    Grid.Column="2"
                     Content="Deaktivieren" 
-                    Width="110" Margin="0,0,10,0" 
+                    FontSize="16"
+                    Height="30"
                     Background="#F28C28" 
                     Foreground="White"
+                    BorderBrush="#F28C28"
                     Click="btnDeaktiv_Click"
                     />
 
             <!-- Konto endgültig entfernen -->
             <Button x:Name="LoeschenButton" 
-                    Content="Löschen" Width="110" 
+                    Grid.Column="4"
+                    Content="Löschen" 
+                    FontSize="16"
+                    Height="30"
                     Background="#F28C28" 
                     Foreground="White"
+                    BorderBrush="#F28C28"
                     Click="btnLoeschen_Click"
                     />
 
-        </StackPanel>
+        </Grid>
     </Grid>
 </UserControl>
