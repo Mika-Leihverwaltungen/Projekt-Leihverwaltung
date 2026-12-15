@@ -9,8 +9,9 @@
     <Grid Background="White">
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="10"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="5"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="20"/>
             <RowDefinition Height="50"/>
@@ -22,12 +23,13 @@
             <ColumnDefinition Width="150"/>
             <ColumnDefinition Width="30"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Grid.Column="1" Grid.ColumnSpan="2" Text="Bitte gib die Daten des neuen Gegenstands ein." VerticalAlignment="Bottom" FontSize="16"/>
-        <Grid Grid.Column="1" Grid.Row="2">
+        <Border Background="#FFF28C28" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="2" CornerRadius="20">
+            <TextBlock  Text="Neuer Gegenstand" VerticalAlignment="Center" FontSize="20" HorizontalAlignment="Center" Foreground="White" FontWeight="Bold"/>
+        </Border>
+        <Grid Grid.Column="1" Grid.Row="3">
 
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="70"/>
-                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="90"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
@@ -38,7 +40,7 @@
 
 
 
-            <TextBlock Grid.Column="0" Grid.Row="0" Text="Name:" VerticalAlignment="Center" FontSize="14"/>
+            <TextBlock Grid.Column="0" Grid.Row="0" Text="Bezeichnung:" VerticalAlignment="Center" FontSize="14"/>
             <TextBlock Grid.Column="0" Grid.Row="1" Text="Kategorie:" VerticalAlignment="Center" FontSize="14"/>
             <TextBlock Grid.Column="0" Grid.Row="2" Text="Zustand:" VerticalAlignment="Center" FontSize="14"/>
             <TextBox x:Name="GegenstandNameBox" Grid.Column="1" Grid.Row="0" Text="" VerticalAlignment="Center" FontSize="14"/>
@@ -47,12 +49,13 @@
 
         </Grid>
         
-        <StackPanel Grid.Row="2" Grid.Column="2">
+        <StackPanel Grid.Row="3" Grid.Column="2">
             <Image x:Name="BildVorschau" Stretch="Uniform" Width="100" Height="100"/>
 
-            <Button x:Name="BildAuswaehlenButton" Content="Bild auswählen" Click="BildAuswaehlenButton_Click" HorizontalAlignment="Center" Background="#F28C28" Foreground="White"/>
+            <Button x:Name="BildAuswaehlenButton" Content="Bild auswählen" Click="BildAuswaehlenButton_Click" HorizontalAlignment="Center" Background="#F28C28" Foreground="White" BorderBrush="#FFF28C28"/>
+            <Button x:Name="BildLoeschenButton" Content="Bild löschen" Click="BildLoeschenButton_Click" HorizontalAlignment="Center" Background="#F28C28" Foreground="White" Visibility="Collapsed"/>
         </StackPanel>
-        <Button Content="Gegenstand anlegen" Grid.Column="2" Grid.Row="3" HorizontalAlignment="Center" FontSize="12" Background="#F28C28" Foreground="White"/>
+        <Button Content="Gegenstand anlegen" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Center" FontSize="12" Background="#F28C28" Foreground="White" BorderBrush="#FFF28C28"/>
 
     </Grid>
 </Window>
