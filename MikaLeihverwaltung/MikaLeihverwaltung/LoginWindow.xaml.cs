@@ -5,9 +5,9 @@ using MySql.Data.MySqlClient; // MySQL-Bibliothek wird eingebunden, um mit der D
 
 namespace Leihverwaltung_Mika
 {
-    /// <summary>
+    
     /// Aktion für LoginWindow.xaml
-    /// </summary>
+
     public partial class LoginWindow : Window
     {
         private MySqlConnection conn = new MySqlConnection("Server=192.168.75.1;Port=3306;Database=leihverwaltung;Uid=leihverwaltung_app;Pwd=admin;");
@@ -60,7 +60,11 @@ namespace Leihverwaltung_Mika
                 return; // Die Methode wird hier beendet.
             }
             string passwort_hash = BCrypt.Net.BCrypt.HashPassword(passwort); // Passwort wird gehasht, um es sicher in der Datenbank zu speichern.
-
+            if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(passwort)) // WEnn das apsswort oder der benutzername leer sind, gibts ne Fehlermeldung || altGR + <
+            {
+                MessageBox.Show("Benutzername und Passwort dürfen nicht leer sein!");
+                return; // Die Methode wird hier beendet.
+            }
             try
             {
                 // Wenn beide Passwörter gleich sind:
@@ -73,11 +77,11 @@ namespace Leihverwaltung_Mika
                 cmd.ExecuteNonQuery(); // hier wird der Befehl, DER ANGRIF STEINERS WAR EIN BEFEHL , ausgeführt. Also der Befehl, der oben erstellt wurde, wird hier ausgeführt. Also der Befehl, der den neuen Benutzer in die Datenbank einfügt.
                 MessageBox.Show("Der Benutzer wurde erfolgreich registriert!"); 
             }
-            catch (Exception ex)
+            catch (Exception ex) // Ausnahme wird in der variable ex gespiehcert undausgeben
             {
                 MessageBox.Show("Fehler beim Registrieren des Benutzers: " + ex.Message); // die fehler Meldung wird in einer MessageBox angezeigt, falls etwas schief geht. also die fehlermeldung, die eigentlich in der Konsole angezeigt wird, wird hier in einer MessageBox angezeigt, damit der Benutzer es sieht.
             }
-
+            
             finally
             {
                 conn.Close(); // Verbindung zur Datenbank wird geschlossen.
