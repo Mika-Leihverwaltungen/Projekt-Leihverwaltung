@@ -6,7 +6,7 @@ Projekt Leihverwaltung     | Team Mika
 
 ## Funktionen
 
-- Gegenstände und Personen anlegen, bearbeiten, suchen und filtern
+- Gegenstände und Personen anlegen, bearbeiten, suchen und filtern [
 - Gegenstände und Personen deaktivieren statt löschen (die Historie bleibt erhalten, später soll eine Funktion, dazu hinzugefügt werden)
 - Verleih und Rückgabe erfassen
 - Übersicht über offene und überfällige Leihen ( Mit Hinweis, dass sie Überfällig oder fällig sind)
@@ -37,9 +37,9 @@ Projekt Leihverwaltung     | Team Mika
    ```
    <!-- TODO: OBEN NOCH ALLES REINFÜGEN -->
 
-2. Datenbank einrichten: Das SQL-Skript aus `[Ordner, z. B. /db]` in MySQL ausführen.<!-- Müssen erstmal soweit kommen xD-->
-3. Verbindungsdaten in der Konfigurationsdatei `[Dateiname]` eintragen.<!-- Müssen erstmal soweit kommen xD-->
-4. Projekt in Visual Studio öffnen und starten.
+2. Datenbank einrichten: Das SQL-Skript aus `[Noch NICHT VORHANDEN || Ordner, z. B. /db]` in MySQL ausführen.<!-- Müssen erstmal soweit kommen xD--> Oder im Treecom Netzwerk automatisch mit Start des Programms, keine Einrichtung notwendig.
+3. Verbindungsdaten in der Konfigurationsdatei `[NOCH NICHT FORHANDEN || Dateiname]` eintragen.<!-- Müssen erstmal soweit kommen xD--> Falls teil der Treecom, keine Konfig derzeit nötig
+4. Projekt in Visual Studio öffnen und starten. Derzeit noch über Visual Studio später, später Installationspaket ausführen und .exe Starten
 
 ## Testzugang
 
@@ -49,8 +49,6 @@ Projekt Leihverwaltung     | Team Mika
 | [testuser] | [password] |
 <!-- TODO: HIER MÜSSEN WIR OBEN DEN TEST ACCOUNT HINZUFÜGEN -->
 
-
-Nur Testdaten verwenden. Keine echten Passwörter ins Repository!
 
 ## Projektstruktur
 
@@ -71,14 +69,14 @@ Nur Testdaten verwenden. Keine echten Passwörter ins Repository!
 
 ## Tests ausführen
 
-In Visual Studio: Menü *Test* → *Alle Tests ausführen*.
+<!-- In Visual Studio: Menü *Test* → *Alle Tests ausführen*.  -->
 
 ## Dokumentation
 
-- Entwicklungs- und Qualitätsplan: `[Pfad in /docs]`
+- Entwicklungs- und Qualitätsplan: `[NOCH NICHTS VORHANDEN || Pfad in /docs]`
 <!-- TODO: Muss noch ergänzt werden -->
 
-- Benutzerhandbuch: `[Pfad in /docs]`
+- Benutzerhandbuch: `[NOCH NICHTS VORHANDEN || Pfad in /docs]`
 <!-- TODO: hier auch noch ergänzen-->
 
 ## Team
