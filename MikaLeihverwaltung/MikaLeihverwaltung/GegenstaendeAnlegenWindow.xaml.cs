@@ -42,8 +42,9 @@ namespace MikaLeihverwaltung
 
             adapter.Fill(tabelle);
 
-            GegenstandZustandBox.ItemsSource = tabelle.DefaultView.ToString();
+            GegenstandZustandBox.ItemsSource = tabelle.DefaultView;
             GegenstandZustandBox.DisplayMemberPath = "bezeichnung";
+            GegenstandZustandBox.SelectedValuePath = "bezeichnung";
 
         }
 
@@ -89,9 +90,9 @@ namespace MikaLeihverwaltung
 
             string bezeichnung = GegenstandBezeichnungBox.Text;
             string kategorie = GegenstandKategorieBox.Text;
-            string zustand = GegenstandZustandBox.Text;
+            string zustand = GegenstandZustandBox.SelectedValue?.ToString();
 
-            if (string.IsNullOrWhiteSpace(bezeichnung) || string.IsNullOrWhiteSpace(kategorie) || string.IsNullOrWhiteSpace(zustand)) // Überprüfung, ob alle Felder ausgefüllt sind
+            if (string.IsNullOrWhiteSpace(bezeichnung) || string.IsNullOrWhiteSpace(kategorie) || string.IsNullOrWhiteSpace(zustand)) // Überprüfung, ob alle benötigten Felder ausgefüllt sind
             {
                 MessageBox.Show("Bitte füllen Sie alle Felder aus."); // wenn nicht, dann Fehlermeldung anzeigen und Methode beenden
                 return;
@@ -99,22 +100,46 @@ namespace MikaLeihverwaltung
 
             else
             {
-                string sql = "INSERT INTO gegenstand (bezeichnung, kategorie, zustand, foto) VALUES (@bezeichnung, @kategorie, @zustand, @foto)"; // SQL-Abfrage zum Einfügen eines neuen Gegenstands in die Datenbank
-                using MySqlCommand cmd = new MySqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@bezeichnung", bezeichnung);
-                cmd.Parameters.AddWithValue("@kategorie", kategorie);
-                cmd.Parameters.AddWithValue("@zustand", zustand);
-                cmd.Parameters.AddWithValue("@foto", GegenstandBildDaten); // "Aktiv" wird standardmäßig auf 1 gesetzt, SQL-Spalte steht auf "Default True", muss daher nicht angegeben werden
-                try
+                if (GegenstandBildDaten == null) // Überprüfung, ob ein Bild ausgewählt wurde, dann wird es nicht in die Datenbank eingefügt.
                 {
-                    cmd.ExecuteNonQuery();
-                    MessageBox.Show("Gegenstand erfolgreich angelegt.");
-                    this.Close();
+                    string sql = "INSERT INTO gegenstand (bezeichnung, kategorie, zustand) VALUES (@bezeichnung, @kategorie, @zustand)"; // SQL-Abfrage zum Einfügen eines neuen Gegenstands in die Datenbank
+                    using MySqlCommand cmd = new MySqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@bezeichnung", bezeichnung);
+                    cmd.Parameters.AddWithValue("@kategorie", kategorie);
+                    cmd.Parameters.AddWithValue("@zustand", zustand); // "Aktiv" wird standardmäßig auf 1 gesetzt, SQL-Spalte steht auf "Default True", muss daher nicht angegeben werden
+                    try
+                    {
+                        cmd.ExecuteNonQuery();
+                        MessageBox.Show("Gegenstand erfolgreich angelegt.");
+                        this.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Fehler beim Anlegen des Gegenstands: " + ex.Message);
+                    }
                 }
-                catch (Exception ex)
+
+                else // wenn ein Bild ausgewählt wurde, dann wird es in die Datenbank eingefügt.
                 {
-                    MessageBox.Show("Fehler beim Anlegen des Gegenstands: " + ex.Message);
+                    string sql = "INSERT INTO gegenstand (bezeichnung, kategorie, zustand, foto) VALUES (@bezeichnung, @kategorie, @zustand, @foto)"; // SQL-Abfrage zum Einfügen eines neuen Gegenstands in die Datenbank
+                    using MySqlCommand cmd = new MySqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@bezeichnung", bezeichnung);
+                    cmd.Parameters.AddWithValue("@kategorie", kategorie);
+                    cmd.Parameters.AddWithValue("@zustand", zustand);
+                    cmd.Parameters.AddWithValue("@foto", GegenstandBildDaten); // "Aktiv" wird standardmäßig auf 1 gesetzt, SQL-Spalte steht auf "Default True", muss daher nicht angegeben werden
+                    try
+                    {
+                        cmd.ExecuteNonQuery();
+                        MessageBox.Show("Gegenstand erfolgreich angelegt.");
+                        this.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Fehler beim Anlegen des Gegenstands: " + ex.Message);
+                    }
+
                 }
+
             }
 
         }

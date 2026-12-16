@@ -1,8 +1,10 @@
-﻿using MySql.Data.MySqlClient;
+﻿using Microsoft.Win32;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -22,16 +24,27 @@ namespace MikaLeihverwaltung.Views
     public partial class GegenstaendeView : UserControl
 
     {
+        private byte[] GegenstandBildDaten;
         public GegenstaendeView()
         {
             InitializeComponent(); // Initialisierung der View
             GegenstandstabelleAnzeigen(); // Aufruf der Gegenstandstabelle
             GegenstandBildAendernButton.Visibility = Visibility.Collapsed; // Button zum Ändern des Bildes wird standardmäßig ausgeblendet
+            GegenstandBildLoeschenButton.Visibility = Visibility.Collapsed; // Button zum Löschen des Bildes wird standardmäßig ausgeblendet
         }
 
         private void GegenstandAnlegenButton_Click(object sender, RoutedEventArgs e) // Event für XAML- Button, um das Fenster zum Anlegen eines Gegenstandes zu öffnen
         {
-            new GegenstaendeAnlegenWindow().Show(); 
+            GegenstaendeAnlegenWindow window = new GegenstaendeAnlegenWindow();
+
+            window.Closed += GegenstaendeAnlegenWindow_Closed; // meldet an, dass es beim Schließen des Fensters diese Funktion ausführen soll, um die Gegenstandstabelle zu aktualisieren
+
+            window.Show();
+        }
+
+        private void GegenstaendeAnlegenWindow_Closed(object sender, EventArgs e) // Event für XAML- Fenster, um die Gegenstandstabelle zu aktualisieren, wenn das Fenster geschlossen wird
+        {
+            GegenstandstabelleAnzeigen();
         }
 
         private void GegenstandstabelleAnzeigen()
@@ -89,20 +102,137 @@ namespace MikaLeihverwaltung.Views
                 GegenstandBild.Source = bild;
 
                 GegenstandBildAendernButton.Visibility = Visibility.Visible; // Button zum Ändern des Bildes wird eingeblendet, wenn ein Bild vorhanden ist
+                GegenstandBildAendernButton.Content = "Bild ändern"; // Button-Text wird auf "Bild ändern" gesetzt, wenn ein Bild vorhanden ist
+                GegenstandBildLoeschenButton.Visibility = Visibility.Visible; // Button zum Löschen des Bildes wird eingeblendet, wenn ein Bild vorhanden ist
             }
             else
             {
                 GegenstandBild.Source = null;
+                GegenstandBildAendernButton.Visibility = Visibility.Visible;
+                GegenstandBildAendernButton.Content = "Bild hinzufügen"; // Button-Text wird auf "Bild hinzufügen" gesetzt, wenn kein Bild vorhanden ist
+                GegenstandBildLoeschenButton.Visibility = Visibility.Collapsed; // Button zum Löschen des Bildes wird verborgen, wenn kein Bild vorhanden ist
             }
 
+            GegenstandIDBlock.Text = zeile["id"].ToString(); // Setzt die ID des ausgewählten Gegenstandes in den TextBlock, um sie für die Bearbeitung zu verwenden
             GegenstandBezeichnungTextBox.Text = zeile["bezeichnung"].ToString();
             GegenstandKategorieTextBox.Text = zeile["kategorie"].ToString();
+
+            using MySqlConnection conn = new MySqlConnection("Server=192.168.75.1;Port=3306;Database=leihverwaltung;Uid=leihverwaltung_app;Pwd=admin;");
+            conn.Open();
+
+            string sql = "SELECT bezeichnung FROM zustand";
+
+            MySqlDataAdapter adapter = new MySqlDataAdapter(sql, conn);
+            DataTable tabelle = new DataTable();
+            adapter.Fill(tabelle);
+
+            GegenstandZustandComboBox.ItemsSource = tabelle.DefaultView;
+            GegenstandZustandComboBox.DisplayMemberPath = "bezeichnung";
+            GegenstandZustandComboBox.SelectedValuePath = "bezeichnung";
             GegenstandZustandComboBox.SelectedValue = zeile["zustand"].ToString();
         }
 
         private void GegenstandBildAendernButton_Click(object sender, RoutedEventArgs e)
         {
+            OpenFileDialog bildauswahl = new OpenFileDialog();
+            bildauswahl.Filter = "Bilddateien (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png";
 
+            if (bildauswahl.ShowDialog() == true)
+            {
+                GegenstandBildDaten = File.ReadAllBytes(bildauswahl.FileName);
+
+                BitmapImage bild = new BitmapImage();
+                bild.BeginInit();
+                bild.UriSource = new Uri(bildauswahl.FileName);
+                bild.CacheOption = BitmapCacheOption.OnLoad;
+                bild.EndInit();
+
+                GegenstandBild.Source = bild;
+
+
+
+            }
+
+        }
+
+        private void GegenstandBildLoeschenButton_Click(object sender, RoutedEventArgs e)
+        {
+            GegenstandBild.Source = null;
+            GegenstandBildDaten = null;
+            GegenstandBildAendernButton.Content = "Bild hinzufügen"; // Button-Text wird auf "Bild hinzufügen" gesetzt, wenn das Bild gelöscht wurde
+            GegenstandBildLoeschenButton.Visibility = Visibility.Collapsed; // Button zum Löschen des Bildes wird verborgen, wenn das Bild gelöscht wurde
+        }
+
+        private void GegenstandAenderungenButton_Click(object sender, RoutedEventArgs e)
+        {
+            using MySqlConnection conn = new MySqlConnection("Server=192.168.75.1;Port=3306;Database=leihverwaltung;Uid=leihverwaltung_app;Pwd=admin;");
+            conn.Open();
+
+            string bezeichnung = GegenstandBezeichnungTextBox.Text;
+            string kategorie = GegenstandKategorieTextBox.Text;
+            string zustand = GegenstandZustandComboBox.SelectedValue?.ToString();
+
+            if (string.IsNullOrWhiteSpace(bezeichnung) || string.IsNullOrWhiteSpace(kategorie) || string.IsNullOrWhiteSpace(zustand)) // Überprüfung, ob alle benötigten Felder ausgefüllt sind
+            {
+                MessageBox.Show("Bitte füllen Sie alle Felder aus."); // wenn nicht, dann Fehlermeldung anzeigen und Methode beenden
+                return;
+            }
+
+            else
+            {
+                if (GegenstandBildDaten == null) // Überprüfung, ob zum Zeitpunkt der Bearbeitung ein Bild ausgewählt wurde. Wenn nicht, wird das Bild in der Datenbank auf NULL gesetzt.
+                {
+                    string sql = "UPDATE gegenstand SET bezeichnung = @bezeichnung, kategorie = @kategorie, zustand = @zustand WHERE id = @id"; // SQL-Abfrage zum Aktualisieren eines bestehenden Gegenstands in der Datenbank
+                    using MySqlCommand cmd = new MySqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@id", GegenstandIDBlock.Text);
+                    cmd.Parameters.AddWithValue("@bezeichnung", bezeichnung);
+                    cmd.Parameters.AddWithValue("@kategorie", kategorie);
+                    cmd.Parameters.AddWithValue("@zustand", zustand);
+
+                    string foto = "UPDATE gegenstand SET foto = NULL WHERE id = @id"; // SQL-Abfrage zum Löschen des Bildes in der Datenbank
+                    using MySqlCommand cmdfoto = new MySqlCommand(foto, conn);
+                    cmdfoto.Parameters.AddWithValue("@id", GegenstandIDBlock.Text);
+
+
+                    try
+                    {
+                        cmd.ExecuteNonQuery();
+                        cmdfoto.ExecuteNonQuery();
+                        MessageBox.Show("Gegenstandsdaten wurden geändert.");
+                        GegenstandstabelleAnzeigen();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Fehler beim Anlegen des Gegenstands: " + ex.Message);
+                    }
+
+
+                    
+                }
+
+                else // wenn ein Bild ausgewählt wurde, dann wird es in die Datenbank eingefügt.
+                {
+                    string sql = "UPDATE gegenstand SET bezeichnung = @bezeichnung, kategorie = @kategorie, zustand = @zustand, foto = @foto WHERE id = @id"; // SQL-Abfrage zum Aktualisieren eines bestehenden Gegenstands in der Datenbank
+                    using MySqlCommand cmd = new MySqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@id", GegenstandIDBlock.Text);
+                    cmd.Parameters.AddWithValue("@bezeichnung", bezeichnung);
+                    cmd.Parameters.AddWithValue("@kategorie", kategorie);
+                    cmd.Parameters.AddWithValue("@zustand", zustand);
+                    cmd.Parameters.AddWithValue("@foto", GegenstandBildDaten);
+
+                    try
+                    {
+                        cmd.ExecuteNonQuery();
+                        MessageBox.Show("Gegenstandsdaten wurden geändert.");
+                        GegenstandstabelleAnzeigen();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Fehler beim Anlegen des Gegenstands: " + ex.Message);
+                    }
+
+                }
+            }
         }
     }
 }
