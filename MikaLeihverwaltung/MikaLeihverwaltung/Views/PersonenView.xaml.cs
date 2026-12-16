@@ -47,12 +47,10 @@ namespace MikaLeihverwaltung.Views
         {
             PersonenGrid.Columns[0].Visibility = Visibility.Collapsed; // Versteckt die erste Spalte (ID) im DataGrid
             PersonenGrid.Columns[1].Header = "Name"; // benennt die Spaltenüberschriften um
-            PersonenGrid.Columns[2].Header = "Nachname";
-            PersonenGrid.Columns[3].Header = "Telefonnummer";
-            PersonenGrid.Columns[4].Header = "E-Mail";
-            PersonenGrid.Columns[5].Header = "Aktiv";
-            PersonenGrid.Columns[6].Header = "Angelegt von";
-
+            PersonenGrid.Columns[2].Header = "Telefonnummer";
+            PersonenGrid.Columns[3].Header = "E-Mail";
+            PersonenGrid.Columns[4].Header = "Aktiv";
+            PersonenGrid.Columns[5].Header = "Angelegt von";
         }
 
         private void PersonenAnlegenButton_Click(object sender, RoutedEventArgs e)

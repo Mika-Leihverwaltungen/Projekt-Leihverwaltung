@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MikaLeihverwaltung"
         mc:Ignorable="d"
-        Title="Neue Person anlegen" Height="420" Width="370" ResizeMode="NoResize" SizeToContent="Manual" WindowStartupLocation="CenterScreen">
- 
+        Title="Neue Person anlegen" Height="370" Width="370" ResizeMode="NoResize" SizeToContent="Manual" WindowStartupLocation="CenterScreen">
+    <Grid>
         <Grid Background="White">
 
             <Grid.RowDefinitions>
@@ -27,37 +27,30 @@
                 <TextBlock Text="Neue Person" VerticalAlignment="Center" FontSize="20" HorizontalAlignment="Center" Foreground="White" FontWeight="Bold"/>
             </Border>
 
-
-
-        <Grid Grid.Column="1" Grid.Row="3">
+            <Grid Grid.Column="1" Grid.Row="3">
 
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="110"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="70"/>
+                    <RowDefinition Height="70"/>
+                    <RowDefinition Height="70"/>
                 </Grid.RowDefinitions>
 
 
 
-                <TextBlock Grid.Column="0" Grid.Row="0" Text="Vorname:" VerticalAlignment="Center" FontSize="14"/>
-                <TextBlock Grid.Column="0" Grid.Row="1" Text="Nachname:" VerticalAlignment="Center" FontSize="14"/> 
-                <TextBlock Grid.Column="0" Grid.Row="2" Text="Telefonnummer:" VerticalAlignment="Center" FontSize="14"/>
-                <TextBlock Grid.Column="0" Grid.Row="3" Text="E-Mail:" VerticalAlignment="Center" FontSize="14"/>
-                <TextBox x:Name="PersonVornameBox" Grid.Column="1" Grid.Row="0" Text="" VerticalAlignment="Center" FontSize="14"/>
-                <TextBox x:Name="PersonNachnameBox" Grid.Column="1" Grid.Row="1" Text="" VerticalAlignment="Center" FontSize="14"/>
-                <TextBox x:Name="PersonTelNrBox" Grid.Column="1" Grid.Row="2" Text="" VerticalAlignment="Center" FontSize="14"/>
-                <TextBox x:Name="PersonEmailBox" Grid.Column="1" Grid.Row="3" Text="" VerticalAlignment="Center" FontSize="14"/>
+                <TextBlock Grid.Column="0" Grid.Row="0" Text="Name:" VerticalAlignment="Center" FontSize="14"/>
+                <TextBlock Grid.Column="0" Grid.Row="1" Text="Telefonnummer:" VerticalAlignment="Center" FontSize="14"/>
+                <TextBlock Grid.Column="0" Grid.Row="2" Text="E-Mail:" VerticalAlignment="Center" FontSize="14"/>
+                <TextBox x:Name="PersonNameBox" Grid.Column="1" Grid.Row="0" Text="" VerticalAlignment="Center" FontSize="14"/>
+                <TextBox x:Name="PersonTelNrBox" Grid.Column="1" Grid.Row="1" Text="" VerticalAlignment="Center" FontSize="14"/>
+                <TextBox x:Name="PersonEmailBox" Grid.Column="1" Grid.Row="2" Text="" VerticalAlignment="Center" FontSize="14"/>
 
             </Grid>
+            <Button Content="Person anlegen" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Right" FontSize="12" Background="#F28C28" Foreground="White" BorderBrush="#FFF28C28"/>
 
-        <Button x:Name="PersonAnlegenButton" Content="Person anlegen" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Right" FontSize="12" Background="#F28C28" Foreground="White" BorderBrush="#FFF28C28" Height="20" Grid.RowSpan="2" VerticalAlignment="Top" Click="PersonAnlegenButton_Click"/>
-            
-
+        </Grid>
     </Grid>
-
 </Window>
