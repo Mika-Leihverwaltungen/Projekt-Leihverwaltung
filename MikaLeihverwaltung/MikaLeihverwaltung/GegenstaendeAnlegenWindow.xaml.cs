@@ -35,7 +35,7 @@ namespace MikaLeihverwaltung
             using MySqlConnection conn = new MySqlConnection("Server=192.168.75.1;Port=3306;Database=leihverwaltung;Uid=leihverwaltung_app;Pwd=admin;");
             conn.Open();
 
-            string sql = "SELECT bezeichnung FROM zustand";
+            string sql = "SELECT bezeichnung FROM zustand"; 
 
             DataTable tabelle = new DataTable();
             MySqlDataAdapter adapter = new MySqlDataAdapter(sql, conn);
