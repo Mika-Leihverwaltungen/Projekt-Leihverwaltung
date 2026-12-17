@@ -126,6 +126,10 @@ namespace MikaLeihverwaltung.Views
             DataTable tabelle = new DataTable();
             adapter.Fill(tabelle);
 
+            GegenstandBezeichnungTextBox.IsEnabled = true;
+            GegenstandKategorieTextBox.IsEnabled = true;
+            GegenstandZustandComboBox.IsEnabled = true;
+
             GegenstandZustandComboBox.ItemsSource = tabelle.DefaultView;
             GegenstandZustandComboBox.DisplayMemberPath = "bezeichnung";
             GegenstandZustandComboBox.SelectedValuePath = "bezeichnung";
@@ -233,6 +237,12 @@ namespace MikaLeihverwaltung.Views
 
                 }
             }
+        }
+
+        private void GegenstandDeaktivierenButton_Click(object sender, RoutedEventArgs e)
+        {
+
+
         }
     }
 }

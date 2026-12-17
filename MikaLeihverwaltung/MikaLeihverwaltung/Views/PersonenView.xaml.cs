@@ -48,8 +48,8 @@ namespace MikaLeihverwaltung.Views
             PersonenGrid.Columns[0].Visibility = Visibility.Collapsed; // Versteckt die erste Spalte (ID) im DataGrid
             PersonenGrid.Columns[1].Header = "Name"; // benennt die Spaltenüberschriften um
             PersonenGrid.Columns[2].Header = "Nachname";
-            PersonenGrid.Columns[3].Header = "Telefonnummer";
-            PersonenGrid.Columns[4].Header = "E-Mail";
+            PersonenGrid.Columns[3].Visibility = Visibility.Collapsed; // Versteckt die Spalte "Telefonnummer" im DataGrid
+            PersonenGrid.Columns[4].Visibility = Visibility.Collapsed; // Versteckt die Spalte "Email" im DataGrid
             PersonenGrid.Columns[5].Header = "Aktiv";
             PersonenGrid.Columns[6].Header = "Angelegt von";
 
@@ -57,7 +57,70 @@ namespace MikaLeihverwaltung.Views
 
         private void PersonenAnlegenButton_Click(object sender, RoutedEventArgs e)
         {
-            new PersonenAnlegenWindow().Show();
+            PersonenAnlegenWindow window = new PersonenAnlegenWindow();
+
+            window.Closed += PersonenAnlegenWindow_Closed; // meldet an, dass es beim Schließen des Fensters diese Funktion ausführen soll, um die Gegenstandstabelle zu aktualisieren
+
+            window.Show();
+        }
+
+        private void PersonenAnlegenWindow_Closed(object sender, EventArgs e)
+        {
+            PersonentabelleAnzeigen(); // Wenn das Fenster geschlossen wird, wird die Gegenstandstabelle aktualisiert, um die neuen Daten anzuzeigen
+        }
+
+        private void PersonenAenderungenButton_Click(object sender, RoutedEventArgs e)
+        {
+            using MySqlConnection conn = new MySqlConnection("Server=192.168.75.1;Port=3306;Database=leihverwaltung;Uid=leihverwaltung_app;Pwd=admin;");
+            conn.Open();
+
+            string vorname = PersonenVornameBox.Text;
+            string nachname = PersonenNachnameBox.Text;
+            string telefon = PersonenTelNrBox.Text;
+            string email = PersonenEmailBox.Text;
+
+            if (string.IsNullOrWhiteSpace(vorname) || string.IsNullOrWhiteSpace(nachname) || string.IsNullOrWhiteSpace(telefon) || string.IsNullOrWhiteSpace(email))// Überprüfung, ob alle benötigten Felder ausgefüllt sind
+            {
+                MessageBox.Show("Bitte füllen Sie alle Felder aus."); // wenn nicht, dann Fehlermeldung anzeigen und Methode beenden
+                return;
+            }
+            else // wenn ja, geht es hier weiter
+            {
+                string sql = "UPDATE person SET vorname=@vorname, nachname=@nachname, telefon=@telefon, email=@email WHERE id=@id";
+                using MySqlCommand cmd = new MySqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@vorname", vorname);
+                cmd.Parameters.AddWithValue("@nachname", nachname);
+                cmd.Parameters.AddWithValue("@telefon", telefon);
+                cmd.Parameters.AddWithValue("@email", email);
+                cmd.Parameters.AddWithValue("@id", PersonenIDBlock.Text);
+                try
+                {
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Person erfolgreich geändert.");
+                    PersonentabelleAnzeigen();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Fehler beim Ändern der Person: " + ex.Message);
+                }
+            }
+
+        }
+
+        private void PersonenGrid_Doubleclick(object sender, RoutedEventArgs e)
+        {
+            DataRowView zeile = PersonenGrid.SelectedItem as DataRowView;
+
+            PersonenVornameBox.IsEnabled = true;
+            PersonenNachnameBox.IsEnabled = true;
+            PersonenTelNrBox.IsEnabled = true;
+            PersonenEmailBox.IsEnabled = true;
+
+            PersonenIDBlock.Text = zeile["id"].ToString(); // Setzt die ID des ausgewählten Gegenstandes in den TextBlock, um sie für die Bearbeitung zu verwenden
+            PersonenVornameBox.Text = zeile["vorname"].ToString();
+            PersonenNachnameBox.Text = zeile["nachname"].ToString();
+            PersonenTelNrBox.Text = zeile["telefon"].ToString();
+            PersonenEmailBox.Text = zeile["email"].ToString();
         }
     }
 

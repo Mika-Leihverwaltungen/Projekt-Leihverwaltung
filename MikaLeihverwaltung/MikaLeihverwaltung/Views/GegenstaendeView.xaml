@@ -52,11 +52,11 @@
             <!-- Bereich für Bearbeitung der Gegenstand-Textdaten -->
             <StackPanel Grid.Row="2">
                 <TextBlock x:Name="GegenstandBezeichnungBlock" Text="Bezeichnung:" FontSize="16" HorizontalAlignment="Left" />
-                <TextBox x:Name="GegenstandBezeichnungTextBox" Height="30" FontSize="16" HorizontalAlignment="Left" Width="200"/>
+                <TextBox x:Name="GegenstandBezeichnungTextBox" Height="30" FontSize="16" HorizontalAlignment="Left" Width="200" IsEnabled="False"/>
                 <TextBlock x:Name="GegenstandKategorieBlock" Text="Kategorie:" FontSize="16" HorizontalAlignment="Left" />
-                <TextBox x:Name="GegenstandKategorieTextBox" Height="30" FontSize="16" HorizontalAlignment="Left" Width="200"/>
+                <TextBox x:Name="GegenstandKategorieTextBox" Height="30" FontSize="16" HorizontalAlignment="Left" Width="200" IsEnabled="False"/>
                 <TextBlock x:Name="GegenstandZustandBlock" Text="Zustand:" FontSize="16" HorizontalAlignment="Left" />
-                <ComboBox x:Name="GegenstandZustandComboBox" Height="30" FontSize="16" HorizontalAlignment="Left" Width="200"/>
+                <ComboBox x:Name="GegenstandZustandComboBox" Height="30" FontSize="16" HorizontalAlignment="Left" Width="200" IsEnabled="False"/>
             </StackPanel>
         </Grid>
         
@@ -75,7 +75,7 @@
 
             <Button x:Name="GegenstandAnlegenButton" Content="Neu anlegen" FontSize="16" Height="30" Background="#F28C28" Foreground="White" BorderBrush="#F28C28" Click="GegenstandAnlegenButton_Click" />
             <Button x:Name="GegenstandAenderungenButton" Grid.Column="2" Content="Speichern" FontSize="16" Height="30" Background="#F28C28" Foreground="White" BorderBrush="#F28C28" Click="GegenstandAenderungenButton_Click"/>
-            <Button x:Name="GegenstandLoeschenButton" Grid.Column="4" Content="Deaktivieren" FontSize="16" Height="30" Background="#F28C28" Foreground="White" BorderBrush="#F28C28"/>
+            <Button x:Name="GegenstandDeaktivierenButton" Grid.Column="4" Content="Deaktivieren" FontSize="16" Height="30" Background="#F28C28" Foreground="White" BorderBrush="#F28C28" Click="GegenstandDeaktivierenButton_Click"/>
 
         </Grid>
 
