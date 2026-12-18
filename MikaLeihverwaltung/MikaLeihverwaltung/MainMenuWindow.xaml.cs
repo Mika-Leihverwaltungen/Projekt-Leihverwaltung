@@ -37,5 +37,10 @@ namespace MikaLeihverwaltung
         {
             MainContent.Content = new PersonenView();
         }
+
+        private void VerleihButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Content = new VerleihView();
+        }
     }
 }
