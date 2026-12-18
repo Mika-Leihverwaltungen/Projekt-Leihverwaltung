@@ -31,6 +31,7 @@ namespace MikaLeihverwaltung.Views
             GegenstandstabelleAnzeigen(); // Aufruf der Gegenstandstabelle
             GegenstandBildAendernButton.Visibility = Visibility.Collapsed; // Button zum Ändern des Bildes wird standardmäßig ausgeblendet
             GegenstandBildLoeschenButton.Visibility = Visibility.Collapsed; // Button zum Löschen des Bildes wird standardmäßig ausgeblendet
+            GegenstandDeaktivierenButton.Content = "Gegenstand deaktivieren"; // Button-Text wird standardmäßig auf "Gegenstand deaktivieren" gesetzt
         }
 
         private void GegenstandAnlegenButton_Click(object sender, RoutedEventArgs e) // Event für XAML- Button, um das Fenster zum Anlegen eines Gegenstandes zu öffnen
@@ -134,6 +135,16 @@ namespace MikaLeihverwaltung.Views
             GegenstandZustandComboBox.DisplayMemberPath = "bezeichnung";
             GegenstandZustandComboBox.SelectedValuePath = "bezeichnung";
             GegenstandZustandComboBox.SelectedValue = zeile["zustand"].ToString();
+
+            if (zeile["aktiv"].ToString() == "True")
+            {
+                GegenstandDeaktivierenButton.Content = "Gegenstand deaktivieren"; // Button-Text wird auf "Gegenstand deaktivieren" gesetzt, wenn der Gegenstand aktiv ist
+            }
+            else if (zeile["aktiv"].ToString() == "False")
+            {
+                GegenstandDeaktivierenButton.Content = "Gegenstand aktivieren"; // Button-Text wird auf "Gegenstand aktivieren" gesetzt, wenn der Gegenstand deaktiviert ist
+            }
+
         }
 
         private void GegenstandBildAendernButton_Click(object sender, RoutedEventArgs e)
@@ -211,7 +222,7 @@ namespace MikaLeihverwaltung.Views
                     }
 
 
-                    
+
                 }
 
                 else // wenn ein Bild ausgewählt wurde, dann wird es in die Datenbank eingefügt.
@@ -241,8 +252,53 @@ namespace MikaLeihverwaltung.Views
 
         private void GegenstandDeaktivierenButton_Click(object sender, RoutedEventArgs e)
         {
+            if (GegenstandDeaktivierenButton.Content == "Gegenstand deaktivieren")
+            {
 
+                using MySqlConnection conn = new MySqlConnection("Server=192.168.75.1;Port=3306;Database=leihverwaltung;Uid=leihverwaltung_app;Pwd=admin;");
+                conn.Open();
 
+                string sql = "UPDATE gegenstand SET aktiv = 0 WHERE id = @id"; // SQL-Abfrage zum Deaktivieren eines Gegenstands in der Datenbank
+                using MySqlCommand cmd = new MySqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@id", GegenstandIDBlock.Text);
+
+                try
+                {
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Gegenstand wurde deaktiviert.");
+                    GegenstandstabelleAnzeigen();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Fehler beim Deaktivieren des Gegenstands: " + ex.Message);
+                }
+
+                GegenstandDeaktivierenButton.Content = "Gegenstand aktivieren"; // Button-Text wird auf "Gegenstand aktivieren" gesetzt, wenn der Gegenstand deaktiviert wurde
+
+            }
+
+            else if (GegenstandDeaktivierenButton.Content == "Gegenstand aktivieren")
+            {
+                using MySqlConnection conn = new MySqlConnection("Server=192.168.75.1;Port=3306;Database=leihverwaltung;Uid=leihverwaltung_app;Pwd=admin;");
+                conn.Open();
+
+                string sql = "UPDATE gegenstand SET aktiv = 1 WHERE id = @id"; // SQL-Abfrage zum Aktivieren eines Gegenstands in der Datenbank
+                using MySqlCommand cmd = new MySqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@id", GegenstandIDBlock.Text);
+
+                try
+                {
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Gegenstand wurde aktiviert.");
+                    GegenstandstabelleAnzeigen();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Fehler beim Aktivieren des Gegenstands: " + ex.Message);
+                }
+
+                GegenstandDeaktivierenButton.Content = "Gegenstand deaktivieren"; // Button-Text wird auf "Gegenstand deaktivieren" gesetzt, wenn der Gegenstand aktiviert wurde
+            }
         }
     }
 }

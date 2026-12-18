@@ -25,6 +25,7 @@ namespace MikaLeihverwaltung.Views
         {
             InitializeComponent();
             PersonentabelleAnzeigen();
+            PersonenDeaktivierenButton.Content = "Person deaktivieren"; // Setzt den Button-Text standardmäßig auf "Person deaktivieren", wenn die View geladen wird
         }
 
 
@@ -121,6 +122,65 @@ namespace MikaLeihverwaltung.Views
             PersonenNachnameBox.Text = zeile["nachname"].ToString();
             PersonenTelNrBox.Text = zeile["telefon"].ToString();
             PersonenEmailBox.Text = zeile["email"].ToString();
+
+            if (zeile["aktiv"].ToString() == "True")
+            {
+                PersonenDeaktivierenButton.Content = "Person deaktivieren"; // Button-Text wird auf "Person deaktivieren" gesetzt, wenn die Person aktiv ist
+            }
+            else if (zeile["aktiv"].ToString() == "False")
+            {
+                PersonenDeaktivierenButton.Content = "Person aktivieren"; // Button-Text wird auf "Person aktivieren" gesetzt, wenn die Person deaktiviert ist
+            }
+        }
+
+        private void PersonenDeaktivierenButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (PersonenDeaktivierenButton.Content == "Person deaktivieren")
+            {
+                using MySqlConnection conn = new MySqlConnection("Server=192.168.75.1;Port=3306;Database=leihverwaltung;Uid=leihverwaltung_app;Pwd=admin;");
+            conn.Open();
+
+            string sql = "UPDATE person SET aktiv = 0 WHERE id = @id"; // SQL-Abfrage zum Deaktivieren einer Person in der Datenbank
+            using MySqlCommand cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@id", PersonenIDBlock.Text);
+
+            try
+            {
+                cmd.ExecuteNonQuery();
+                MessageBox.Show("Person wurde deaktiviert.");
+                PersonentabelleAnzeigen();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Fehler beim Deaktivieren der Person: " + ex.Message);
+            }
+
+            PersonenDeaktivierenButton.Content = "Person aktivieren"; // Button-Text wird auf "Person aktivieren" gesetzt, wenn die Person deaktiviert wurde
+
+        }
+
+            else if (PersonenDeaktivierenButton.Content == "Person aktivieren")
+            {
+                using MySqlConnection conn = new MySqlConnection("Server=192.168.75.1;Port=3306;Database=leihverwaltung;Uid=leihverwaltung_app;Pwd=admin;");
+                conn.Open();
+
+                string sql = "UPDATE person SET aktiv = 1 WHERE id = @id"; // SQL-Abfrage zum Aktivieren einer Person in der Datenbank
+                using MySqlCommand cmd = new MySqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@id", PersonenIDBlock.Text);
+
+                try
+                {
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Person wurde aktiviert.");
+                    PersonentabelleAnzeigen();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Fehler beim Aktivieren der Person: " + ex.Message);
+                }
+
+                PersonenDeaktivierenButton.Content = "Person deaktivieren"; // Button-Text wird auf "Person deaktivieren" gesetzt, wenn die Person aktiviert wurde
+            }
         }
     }
 

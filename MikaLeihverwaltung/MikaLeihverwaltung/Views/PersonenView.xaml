@@ -69,7 +69,7 @@
 
             <Button x:Name="PersonenAnlegenButton" Content="Neu anlegen" FontSize="16" Height="30" Background="#F28C28" Foreground="White" BorderBrush="#F28C28" Click="PersonenAnlegenButton_Click" />
             <Button x:Name="PersonenAenderungenButton" Grid.Column="2" Content="Speichern" FontSize="16" Height="30" Background="#F28C28" Foreground="White" BorderBrush="#F28C28" Click="PersonenAenderungenButton_Click"/>
-            <Button x:Name="PersonenDeaktivierenButton" Grid.Column="4" Content="Deaktivieren" FontSize="16" Height="30" Background="#F28C28" Foreground="White" BorderBrush="#F28C28"/>
+            <Button x:Name="PersonenDeaktivierenButton" Grid.Column="4" Content="Deaktivieren" FontSize="16" Height="30" Background="#F28C28" Foreground="White" BorderBrush="#F28C28" Click="PersonenDeaktivierenButton_Click"/>
 
         </Grid>
 
