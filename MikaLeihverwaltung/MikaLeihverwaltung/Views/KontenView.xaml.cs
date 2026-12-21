@@ -164,6 +164,11 @@ namespace MikaLeihverwaltung.Views
                 MessageBox.Show("Bitte wählen Sie ein Konto aus der Liste aus.");
             }
         }
+
+        private void KontenSucheBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
     }
 
 

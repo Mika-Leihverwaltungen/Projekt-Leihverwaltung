@@ -1,34 +1,29 @@
-﻿using MikaLeihverwaltung.Class;
-using MikaLeihverwaltung.Views;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
+using MikaLeihverwaltung.Class;  // für die Klasse Benutzer
+using MikaLeihverwaltung.Views;  // für die Ansichten
 
 namespace MikaLeihverwaltung
 {
-    /// <summary>
-    /// Interaktionslogik für MainMenuWindow.xaml
-    /// </summary>
     public partial class MainMenuWindow : Window
     {
+        // bekommt beim Öffnen den eingeloggten Benutzer vom Login
         public MainMenuWindow(Benutzer benutzerSession)
         {
-            InitializeComponent();
+            InitializeComponent(); // lädt die Oberfläche, muss zuerst kommen
 
-            MainContent.Content = new DashboardView(); // Standardmäßig wird die DashboardView beim Start des Programms angezeigt
+            // alle außer Admins sehen den Konten-Button nicht (Groß/klein egal)
+            if (!string.Equals(benutzerSession.Rolle, "admin", StringComparison.OrdinalIgnoreCase))
+            {
+                KontenButton.Visibility = Visibility.Collapsed;
+            }
+
+            MainContent.Content = new DashboardView(); // Startansicht
         }
 
-        private void GegenstaendeButton_Click(object sender, RoutedEventArgs e)
+        // Klick-Methoden: jede zeigt ihre Ansicht im Inhaltsbereich
+        private void DashboardButton_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Content = new GegenstaendeView();
+            MainContent.Content = new DashboardView();
         }
 
         private void KontenButton_Click(object sender, RoutedEventArgs e)
@@ -36,19 +31,19 @@ namespace MikaLeihverwaltung
             MainContent.Content = new KontenView();
         }
 
-        private void PersonenButton_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Content = new PersonenView();
-        }
-
         private void VerleihButton_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Content = new VerleihView();
         }
 
-        private void DashboardButton_Click(object sender, RoutedEventArgs e)
+        private void PersonenButton_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Content = new DashboardView();
+            MainContent.Content = new PersonenView();
+        }
+
+        private void GegenstaendeButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Content = new GegenstaendeView();
         }
     }
 }
