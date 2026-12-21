@@ -9,7 +9,7 @@
     <Grid Background="White">
         <!-- Einteilung des Fensters in Spalten und Reihen -->
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="30"/>
+            <ColumnDefinition Width="20"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="10"/>
             <ColumnDefinition Width="250"/>
@@ -48,7 +48,7 @@
             <Image x:Name="VerleihBild" Width="Auto" Height="80" VerticalAlignment="Top"/>
 
             <!-- Bereich für Ansicht/Bearbeitung der Verleih-Textdaten -->
-            <StackPanel Grid.Row="2">
+            <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
                 <TextBlock x:Name="GegenstandBlock" Text="Gegenstand:" FontSize="16" HorizontalAlignment="Left" />
                <TextBox x:Name="GegenstandBox" Height="30" FontSize="16" HorizontalAlignment="Left" Width="200" IsEnabled="False"/>
                <TextBlock x:Name="AngelegtVonBlock" Text="Angelegt von:" FontSize="16" HorizontalAlignment="Left" />
@@ -71,7 +71,7 @@
                <ColumnDefinition Width="*"/>
                <ColumnDefinition Width="10"/>
                <ColumnDefinition Width="*"/>
-               <ColumnDefinition Width="10"/>
+               <ColumnDefinition Width="20"/>
            </Grid.ColumnDefinitions>
 
 

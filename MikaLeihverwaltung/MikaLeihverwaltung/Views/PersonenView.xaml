@@ -9,7 +9,7 @@
     <Grid Background="White">
         <!-- Einteilung des Fensters in Spalten und Reihen -->
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="30"/>
+            <ColumnDefinition Width="20"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="10"/>
             <ColumnDefinition Width="250"/>
@@ -42,7 +42,7 @@
             </Grid.RowDefinitions>
 
             <!-- Bereich für Bearbeitung der Gegenstand-Textdaten -->
-            <StackPanel Grid.Row="2">
+            <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
                 <TextBlock x:Name="PersonenVornameBlock" Text="Vorname:" FontSize="16" HorizontalAlignment="Left" />
                 <TextBox x:Name="PersonenVornameBox" Height="30" FontSize="16" HorizontalAlignment="Left" Width="200" IsEnabled="False"/>
                 <TextBlock x:Name="PersonenNachnameBlock" Text="Nachname:" FontSize="16" HorizontalAlignment="Left" />
@@ -63,7 +63,7 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="10"/>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="20"/>
             </Grid.ColumnDefinitions>
 
 

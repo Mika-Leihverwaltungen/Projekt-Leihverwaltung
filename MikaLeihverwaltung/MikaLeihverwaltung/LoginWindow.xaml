@@ -92,6 +92,7 @@
                                 Background="#2878C8"
                                 Foreground="White"
                                 BorderThickness="0"
+                                IsDefault="True"
                                 Cursor="Hand"
                                 Click="btnLogin_Click"
                                 />

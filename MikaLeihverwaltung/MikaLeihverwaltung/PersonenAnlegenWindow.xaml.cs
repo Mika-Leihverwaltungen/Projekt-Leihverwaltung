@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using MySql.Data.MySqlClient;
+using MikaLeihverwaltung.Class;
 
 namespace MikaLeihverwaltung
 {
@@ -18,6 +19,9 @@ namespace MikaLeihverwaltung
     /// </summary>
     public partial class PersonenAnlegenWindow : Window
     {
+
+        public Benutzer benutzerSession;
+
         public PersonenAnlegenWindow()
         {
             InitializeComponent();
