@@ -1,6 +1,7 @@
 ﻿
 using System.Windows;
 using MikaLeihverwaltung;
+using MikaLeihverwaltung.Class;
 using MySql.Data.MySqlClient; // MySQL-Bibliothek wird eingebunden, um mit der Datenbank zu kommunizieren. Wie bei Python, nur dass man hier die Bibliothek importiert, um MySQL zu nutzen.
 
 namespace Leihverwaltung_Mika
@@ -96,9 +97,10 @@ namespace Leihverwaltung_Mika
             {
                 conn.Open();
                 MySqlCommand cmd = new MySqlCommand(
-                    "SELECT passwort_hash, status FROM benutzer WHERE benutzername = @benutzername", conn);
+                    "SELECT passwort_hash, status, id, rolle FROM benutzer WHERE benutzername = @benutzername", conn);
                 cmd.Parameters.AddWithValue("@benutzername", name);
-
+                int benutzerId = 0; // hier nehme ich die ID des Benutzers auf, um sie später im MainMenuWindow anzuzeigen.
+                string benutzerRolle = ""; //hier nehme ich die Rolle des Benutzers auf, um sie später im MainMenuWindow anzuzeigen.
                 using (var reader = cmd.ExecuteReader())
                 {
                     // Benutzer nicht gefunden oder Passwort falsch
@@ -114,9 +116,12 @@ namespace Leihverwaltung_Mika
                         MessageBox.Show("Dein Account ist nicht aktiv. Bitte wende dich an den Admin.");
                         return;
                     }
-                }
+                    benutzerId = reader.GetInt32("id"); // jetzt nehme ich die id
+                    benutzerRolle = reader.GetString("rolle");// jetzt nehme ich die rolle und schibe es raus aus der // Rolle speichern; die Variable steht VOR dem using und bleibt deshalb erhalten
 
-                MainMenuWindow mainMenuWindow = new MainMenuWindow();
+                }
+                Benutzer benutzerSession = new Benutzer(benutzerId, benutzerRolle); // hier erstelle ich ein neues Objekt der Klasse benutzerId und übergebe die ID und die Rolle des Benutzers. Das Objekt wird dann an das MainMenuWindow übergeben, damit es dort angezeigt werden kann.
+                MainMenuWindow mainMenuWindow = new MainMenuWindow(benutzerSession);
                 mainMenuWindow.Show();
                 this.Close();
             }

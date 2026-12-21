@@ -1,4 +1,5 @@
-﻿using MikaLeihverwaltung.Views;
+﻿using MikaLeihverwaltung.Class;
+using MikaLeihverwaltung.Views;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -18,9 +19,10 @@ namespace MikaLeihverwaltung
     /// </summary>
     public partial class MainMenuWindow : Window
     {
-        public MainMenuWindow()
+        public MainMenuWindow(Benutzer benutzerSession)
         {
             InitializeComponent();
+
             MainContent.Content = new DashboardView(); // Standardmäßig wird die DashboardView beim Start des Programms angezeigt
         }
 
