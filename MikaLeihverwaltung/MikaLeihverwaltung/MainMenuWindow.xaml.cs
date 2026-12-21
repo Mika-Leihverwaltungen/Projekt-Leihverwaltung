@@ -45,5 +45,6 @@ namespace MikaLeihverwaltung
         {
             MainContent.Content = new GegenstaendeView();
         }
+
     }
 }

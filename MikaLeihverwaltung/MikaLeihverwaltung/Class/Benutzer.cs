@@ -12,8 +12,8 @@ namespace MikaLeihverwaltung.Class
 
         public Benutzer(int ID, string Rolle) // Konstruktor für die Benutzerklasse
         {
-            ID = ID;
-            Rolle = Rolle; // Setzen der ID und Rolle für den Benutzer
+            this.ID = ID;
+            this.Rolle = Rolle; // Setzen der ID und Rolle für den Benutzer
         }
     }
 }
