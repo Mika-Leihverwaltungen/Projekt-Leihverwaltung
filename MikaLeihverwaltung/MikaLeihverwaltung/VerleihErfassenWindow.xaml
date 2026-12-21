@@ -1,0 +1,61 @@
+﻿<Window x:Class="MikaLeihverwaltung.VerleihErfassenWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MikaLeihverwaltung"
+        mc:Ignorable="d"
+        Title="Verleih erfassen" Height="420" Width="370" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" SizeToContent="Manual">
+    <Grid Background="White">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="30"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="30"/>
+        </Grid.ColumnDefinitions>
+        <Border Background="#FFF28C28" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="1" CornerRadius="20">
+            <TextBlock Text="Verleih erfassen" VerticalAlignment="Center" FontSize="20" HorizontalAlignment="Center" Foreground="White" FontWeight="Bold"/>
+        </Border>
+
+
+
+        <Grid Grid.Column="1" Grid.Row="3">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+
+
+            <TextBlock Grid.Column="0" Grid.Row="0" Text="Gegenstand:" VerticalAlignment="Center" FontSize="14"/>
+            <TextBlock Grid.Column="0" Grid.Row="1" Text="Verleihen an:" VerticalAlignment="Center" FontSize="14"/>
+            <TextBlock Grid.Column="0" Grid.Row="2" Text="Verleihbeginn:" VerticalAlignment="Center" FontSize="14"/>
+            <TextBlock Grid.Column="0" Grid.Row="3" Text="Rückgabefrist:" VerticalAlignment="Center" FontSize="14"/>
+            <ComboBox x:Name="GegenstandBox" Grid.Column="1" Grid.Row="0" Text="" VerticalAlignment="Center" FontSize="14"/>
+            <ComboBox x:Name="PersonenBox" Grid.Column="1" Grid.Row="1" Text="" VerticalAlignment="Center" FontSize="14"/>
+            <DatePicker x:Name="VerleihdatumPicker" Grid.Column="1" Grid.Row="2" Text="" VerticalAlignment="Center" FontSize="14"/>
+            <DatePicker x:Name="RueckgabePicker" Grid.Column="1" Grid.Row="3" Text="" VerticalAlignment="Center" FontSize="14"/>
+
+        </Grid>
+
+        <Button x:Name="VerleihErfassenButton" Content="Verleih erfassen" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Right" FontSize="12" Background="#F28C28" Foreground="White" BorderBrush="#FFF28C28" Height="20" Grid.RowSpan="2" VerticalAlignment="Top" Click="VerleihErfassenButton_Click"/>
+
+
+    </Grid>
+</Window>
