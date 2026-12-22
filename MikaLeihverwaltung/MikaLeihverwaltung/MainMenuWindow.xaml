@@ -62,10 +62,10 @@
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-            CornerRadius="10, 10, 0, 0">
+                            CornerRadius="10, 10, 0, 0">
                             <ContentPresenter
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"/>
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Button.Template>
@@ -111,7 +111,7 @@
         </Grid>
 
 
-        <Border Background="White" Grid.Row="5" Padding="10" CornerRadius="0, 0, 20, 20" Height="525" Width="675">
+        <Border x:Name="ViewsGrid" Background="White" Grid.Row="5" Padding="10" CornerRadius="0, 0, 20, 20" Height="525" Width="675">
             
             <Grid ClipToBounds="True">
                 <ContentControl x:Name="MainContent"/>
