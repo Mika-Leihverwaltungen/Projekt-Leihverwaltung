@@ -13,8 +13,8 @@ namespace MikaLeihverwaltung
         {
             InitializeComponent(); // lädt die Oberfläche, muss zuerst kommen
 
-            // alle außer Admins sehen den Konten-Button nicht (Groß/klein egal)
-            if (!string.Equals(benutzerSession.Rolle, "admin", StringComparison.OrdinalIgnoreCase))
+            // alle außer Admins sehen den Konten-Button nicht 
+            if (benutzerSession.Rolle != "admin")
             {
                 KontenButton.Visibility = Visibility.Collapsed;
                 ViewsGrid.CornerRadius = new CornerRadius(20, 0, 10, 20);
@@ -71,6 +71,5 @@ namespace MikaLeihverwaltung
             GegenstaendeButton.Background = new SolidColorBrush(Colors.LightGray);
 
         }
-
     }
 }
