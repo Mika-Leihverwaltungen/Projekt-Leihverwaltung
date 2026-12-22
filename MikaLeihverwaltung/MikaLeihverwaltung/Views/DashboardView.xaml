@@ -8,13 +8,47 @@
              d:DesignHeight="475" d:DesignWidth="655">
     <Grid Background="White">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="430"/>
+            <ColumnDefinition Width="20"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="20"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="20"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="10"/>
         </Grid.RowDefinitions>
+
+        <TextBlock x:Name="BegruessungBlock" Text="Hallo! (Begrüßung variiert nach Uhrzeit)" Grid.Column="1" VerticalAlignment="Bottom" FontSize="20"/>
+        <TextBlock Grid.Column="1" Grid.Row="2" Text="Deine verliehenen Gegenstände:" FontSize="16"/>
+        <DataGrid x:Name="VerlieheneGrid" Grid.Column="1" Grid.Row="3"/>
+        <TextBlock Grid.Column="1" Grid.Row="5" Text="Deine ausgeliehenen Gegenstände:" FontSize="16"/>
+        <DataGrid x:Name="AusgelieheneGrid" Grid.Column="1" Grid.Row="6"/>
+
+
+
+        <Border Grid.Column="3" Grid.Row="1" Grid.RowSpan="5" Background="LightGray" CornerRadius="20">
+            <Grid ClipToBounds="True">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="1" Text="Username" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+            </Grid>
+        </Border>
+
+        <Button x:Name="LogoutButton" Grid.Column="3" Grid.Row="6" VerticalAlignment="Bottom" Content="Logout" FontSize="16" Background="#FFF28C28" Foreground="White" Click="LogoutButton_Click" BorderBrush="#FFF28C28"/>
+
     </Grid>
 </UserControl>
